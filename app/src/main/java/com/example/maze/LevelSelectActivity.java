@@ -2,6 +2,7 @@
 package com.example.maze;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -91,24 +92,23 @@ public class LevelSelectActivity extends AppCompatActivity {
     }
 
     private void loadLevelList() {
-        maxUnlockedLevel = dbHelper.getMaxUnlockedLevel();
-
+        SharedPreferences prefs = getSharedPreferences("LoginPrefs", MODE_PRIVATE);
+        int userId = prefs.getInt("loggedInUserId", -1);
+        maxUnlockedLevel = dbHelper.getMaxUnlockedLevel(userId);
         List<String> levels = new ArrayList<>();
         for (int i = 1; i <= TOTAL_LEVELS; i++) {
             levels.add("Level " + i);
         }
-
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, levels) {
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_list_item_1, levels) {
             @Override
             public View getView(int position, View convertView, ViewGroup parent) {
                 View view = super.getView(position, convertView, parent);
                 TextView textView = view.findViewById(android.R.id.text1);
-
                 int levelNumber = position + 1;
                 textView.setTextColor(0xFF2C3E50);
-
                 if (levelNumber > maxUnlockedLevel) {
-                    textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.lock, 0);
+                    textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.lock,0);
                     textView.setCompoundDrawablePadding(16);
                 } else {
                     textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
@@ -116,7 +116,6 @@ public class LevelSelectActivity extends AppCompatActivity {
                 return view;
             }
         };
-
         listView.setAdapter(adapter);
     }
 
@@ -126,3 +125,6 @@ public class LevelSelectActivity extends AppCompatActivity {
         outState.putBoolean("progressReset", progressReset);
     }
 }
+
+
+

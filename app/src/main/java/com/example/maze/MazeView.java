@@ -69,7 +69,7 @@ public class MazeView extends View {
         userPathPaint.setAntiAlias(true);
 
         playerPaint = new Paint();
-        playerPaint.setColor(Color.parseColor("#7D8F69")); // player icon
+        playerPaint.setColor(Color.parseColor("#F5F5F5")); // player icon
         playerPaint.setAntiAlias(true);
 
         openSetPaint = new Paint();
@@ -174,9 +174,9 @@ public class MazeView extends View {
 
     private void updateAlgorithmColors() {
         if (isGreedy) {
-            openSetPaint.setColor(Color.parseColor("#907997"));
-            closedSetPaint.setColor(Color.parseColor("#907997"));
-            solvingPathPaint.setColor(Color.parseColor("#000040"));
+            openSetPaint.setColor(Color.parseColor("#3B0A2A"));
+            closedSetPaint.setColor(Color.parseColor("#3B0A2A"));
+            solvingPathPaint.setColor(Color.parseColor("#6B2D4D"));
         } else {
             openSetPaint.setColor(Color.parseColor("#5C2F00"));
             closedSetPaint.setColor(Color.parseColor("#5C2F00"));

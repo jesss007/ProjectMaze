@@ -1,4 +1,6 @@
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
@@ -35,7 +37,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layout_below="@id/tvMazeSolver"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="30dp"
         android:gravity="center"
         android:layout_centerHorizontal="true">
 
@@ -64,6 +66,15 @@
             android:background="#2C3E50"
             android:textColor="#FFFFFF" />
     </LinearLayout>
+    <TextView
+        android:id="@+id/tvGreeting"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hi, User"
+        android:layout_marginTop="26dp"
+        android:textColor="#2C3E50"
+        android:textSize="20sp"
+        android:padding="16dp"/>
 
     <!-- Reset Button -->
     <Button
@@ -119,18 +130,20 @@
         android:backgroundTint="#2C3E50"
         android:textColor="#FFFFFF"/>
 
-    <!-- Spinner: Left of Save, Above Select Level -->
+
     <Spinner
-        android:id="@+id/spinnerAlgorithm"
-        android:layout_width="120dp"
-        android:layout_height="56dp"
-        android:layout_toStartOf="@id/saveButton"
-        android:layout_above="@id/btnLevelSelect"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="8dp"
-        android:spinnerMode="dropdown"
-        android:popupBackground="#2C3E50"
-        android:backgroundTint="#2C3E50"
-        android:textColor="#FFFFFF"/>
+    android:id="@+id/spinnerAlgorithm"
+    android:layout_width="150dp"
+    android:layout_height="56dp"
+    android:layout_toStartOf="@id/saveButton"
+    android:layout_above="@id/btnLevelSelect"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="8dp"
+    android:spinnerMode="dropdown"
+    android:popupBackground="#2C3E50"
+    android:backgroundTint="#2C3E50"
+    android:textColor="#FFFFFF"/>
+
+
 
 </RelativeLayout>
